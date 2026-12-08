@@ -308,7 +308,7 @@ function send(){
 function ping(hi){if(client&&client.connected&&game)try{client.publish(hereT(),JSON.stringify({from:me,hi:!!hi}),{qos:0})}catch(e){}}
 function status(){
   if(!game){pill('local','Playing on this screen only');return}
-  if(!client||!client.connected){pill('local','Reconnecting to the game…');return}
+  if(!client||!client.connected){if(ready)pill('local','Reconnecting to the game…');else pill('wait','Connecting to the game (takes a few seconds)…');return}
   if(!ready){pill('wait','Loading the game…');return}
   if(Date.now()-lastSeen<40000)pill('live','Live: your opponent is here');
   else pill('wait','Live. Waiting for your opponent to open the link');
